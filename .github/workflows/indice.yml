@@ -1,0 +1,27 @@
+name: Refazer índice
+on:
+  push:
+    branches: [main]
+    paths: ['cartas/**', 'scripts/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: cartas
+  cancel-in-progress: false
+jobs:
+  indice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: node --test scripts/cartas.test.mjs
+      - run: node scripts/cartas.mjs
+      - run: |
+          git diff --quiet index.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refaz o índice" index.json
+          git push

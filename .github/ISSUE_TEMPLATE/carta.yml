@@ -1,0 +1,68 @@
+name: Enviar carta
+description: Envie uma carta em PDF para a comunidade
+title: "Carta: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Um envio por carta. Não envie cartas da Jeppesen, da Navigraph ou sem permissão de redistribuição.
+        Seu usuário do GitHub e este envio ficam públicos.
+  - type: input
+    id: icao
+    attributes:
+      label: Aeródromo (ICAO)
+      placeholder: KJFK
+    validations:
+      required: true
+  - type: dropdown
+    id: group
+    attributes:
+      label: Tipo
+      options: [ADC, SID, STAR, IAC, VAC, OTHER]
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Nome da carta
+      placeholder: ILS RWY 04L
+    validations:
+      required: true
+  - type: input
+    id: origin
+    attributes:
+      label: De onde veio
+      placeholder: FAA, ou "desenhada por mim"
+    validations:
+      required: true
+  - type: input
+    id: permission
+    attributes:
+      label: Permissão para redistribuir
+      description: Link ou explicação. Exemplo, domínio público (FAA).
+    validations:
+      required: true
+  - type: input
+    id: effective
+    attributes:
+      label: Em vigor desde
+      placeholder: AAAA-MM-DD
+  - type: input
+    id: expires
+    attributes:
+      label: Válida até
+      placeholder: AAAA-MM-DD
+  - type: textarea
+    id: pdf
+    attributes:
+      label: PDF
+      description: Arraste um único arquivo para cá e espere o envio terminar.
+    validations:
+      required: true
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: Confirmação
+      options:
+        - label: Esta carta pode ser redistribuída e não é da Jeppesen nem da Navigraph.
+          required: true

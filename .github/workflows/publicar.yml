@@ -1,0 +1,40 @@
+name: Publicar carta aprovada
+on:
+  issues:
+    types: [labeled]
+permissions: {}
+concurrency:
+  group: cartas
+  cancel-in-progress: false
+jobs:
+  publicar:
+    # Só quem tem acesso ao repositório consegue pôr etiquetas.
+    if: github.event.label.name == 'aprovada' && github.event.issue.state == 'open'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      NUMBER: ${{ github.event.issue.number }}
+      RESULT_FILE: ${{ runner.temp }}/resultado.md
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - id: carta
+        run: node scripts/cartas.mjs publicar
+      - if: steps.carta.outputs.ok == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cartas index.json
+          git commit -m "Carta do envio $NUMBER"
+          git push
+      - run: gh issue comment "$NUMBER" --body-file "$RESULT_FILE"
+      - if: steps.carta.outputs.ok == 'true'
+        run: gh issue close "$NUMBER"
+      - if: steps.carta.outputs.ok != 'true'
+        run: gh issue edit "$NUMBER" --remove-label aprovada
