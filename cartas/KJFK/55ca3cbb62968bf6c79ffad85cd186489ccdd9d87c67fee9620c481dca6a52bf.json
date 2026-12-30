@@ -1,0 +1,11 @@
+{
+  "icao": "KJFK",
+  "group": "ADC",
+  "name": "Airport Diagram",
+  "origin": "FAA",
+  "permission": "Domínio público (FAA)",
+  "effective": "2026-12-24",
+  "expires": "2027-01-21",
+  "added": "2026-12-30",
+  "size": 305031
+}
